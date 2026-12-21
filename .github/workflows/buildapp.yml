@@ -68,6 +68,10 @@ jobs:
       - name: Install Dependencies
         run: |
           brew unlink openssl@1.1 2>/dev/null || true
+          OPENSSL_BIN="$(brew --prefix)/bin/openssl"
+          if [[ -L "$OPENSSL_BIN" && "$(readlink "$OPENSSL_BIN")" == *"/openssl@1.1/"* ]]; then
+            rm "$OPENSSL_BIN"
+          fi
           brew install ldid dpkg make jq
 
       - name: Download Theos
